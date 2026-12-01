@@ -253,6 +253,7 @@
       text-transform: uppercase;
       letter-spacing: .18em;
       margin-bottom: 55px;
+      margin-top: 0;
     }
 
     /* =========================
@@ -358,6 +359,70 @@
     }
 
     /* =========================
+       BULLETIN
+    ========================= */
+
+    .bulletin-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .bulletin-item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) 24px;
+      align-items: start;
+      gap: 28px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bulletin-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .bulletin-tag {
+      color: var(--accent);
+    }
+
+    .bulletin-pinned {
+      color: var(--text);
+    }
+
+    .bulletin-title {
+      margin-bottom: 10px;
+      font-size: clamp(20px, 2.5vw, 30px);
+      letter-spacing: -.04em;
+    }
+
+    .bulletin-text {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .bulletin-link {
+      color: var(--accent);
+      font-size: 20px;
+      transition: transform .2s;
+    }
+
+    .bulletin-link:hover {
+      transform: translateX(4px);
+    }
+
+    .bulletin-status {
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* =========================
        ABOUT
     ========================= */
 
@@ -383,50 +448,6 @@
 
     .about-text span {
       color: #444;
-    }
-
-    /* =========================
-       RELEASES
-    ========================= */
-
-    .release-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .release {
-      display: grid;
-      grid-template-columns: 80px 1fr 1fr 100px;
-      align-items: center;
-      padding: 26px 0;
-      border-bottom: 1px solid var(--line);
-      transition: padding .25s;
-    }
-
-    .release:hover {
-      padding-left: 15px;
-      padding-right: 15px;
-    }
-
-    .release-number {
-      color: #555;
-      font-size: 11px;
-    }
-
-    .release-title {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -.04em;
-    }
-
-    .release-artist {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .release-year {
-      text-align: right;
-      color: #555;
-      font-size: 11px;
     }
 
     /* =========================
@@ -526,6 +547,23 @@
       margin-bottom: 5px;
     }
 
+    .footer-column .cookie-settings-button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: left;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+
+    .footer-column .cookie-settings-button:hover,
+    .footer-column .cookie-settings-button:focus-visible {
+      color: var(--accent);
+    }
+
     .footer-bottom {
       padding-top: 20px;
       border-top: 1px solid var(--line);
@@ -535,6 +573,116 @@
       font-size: 9px;
       text-transform: uppercase;
       letter-spacing: .15em;
+    }
+
+    /* =========================
+       COOKIE CONSENT
+    ========================= */
+
+    .cookie-consent {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 200;
+      width: min(580px, calc(100vw - 48px));
+      padding: 24px;
+      border: 1px solid #444;
+      background: #101010;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, .45);
+    }
+
+    .cookie-consent[hidden],
+    .cookie-preferences[hidden],
+    .cookie-actions[hidden] {
+      display: none;
+    }
+
+    .cookie-kicker {
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .cookie-consent h2 {
+      margin-bottom: 12px;
+      font-size: clamp(24px, 4vw, 34px);
+      letter-spacing: -.05em;
+    }
+
+    .cookie-consent p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .cookie-consent a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .cookie-preferences {
+      margin-top: 18px;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .cookie-preferences label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .cookie-preferences input {
+      margin-top: 2px;
+      accent-color: var(--accent);
+    }
+
+    .cookie-status {
+      margin-top: 12px;
+    }
+
+    .cookie-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .cookie-button {
+      flex: 1 1 140px;
+      padding: 12px 14px;
+      border: 1px solid #555;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .cookie-button:hover,
+    .cookie-button:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: none;
+    }
+
+    .cookie-button-primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #080808;
+    }
+
+    .cookie-button-primary:hover,
+    .cookie-button-primary:focus-visible {
+      background: transparent;
+      color: var(--accent);
     }
 
 
@@ -648,15 +796,6 @@
       font-size: 12px;
       line-height: 1.7;
     }
-
-    .development-note {
-      max-width: 520px;
-      margin-top: 30px;
-      color: #555;
-      font-size: 11px;
-      line-height: 1.7;
-    }
-
 
     /* =========================
        SOFT GLITCH TYPE
@@ -801,6 +940,27 @@
         grid-template-columns: 1fr;
       }
 
+      .bulletin-item {
+        grid-template-columns: 1fr 24px;
+        gap: 18px;
+      }
+
+      .bulletin-meta {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .bulletin-content {
+        grid-column: 1;
+      }
+
+      .bulletin-link {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
       .about {
         grid-template-columns: 1fr;
         gap: 40px;
@@ -810,14 +970,6 @@
         font-size: 12vw;
       }
 
-      .release {
-        grid-template-columns: 35px 1fr 60px;
-      }
-
-      .release-artist {
-        display: none;
-      }
-
       .footer-main {
         display: block;
       }
@@ -825,6 +977,13 @@
       .footer-links {
         margin-top: 60px;
         gap: 35px;
+      }
+
+      .cookie-consent {
+        right: 12px;
+        bottom: 12px;
+        width: calc(100vw - 24px);
+        padding: 20px;
       }
 
       .footer-bottom {
@@ -843,7 +1002,7 @@
 
     <div class="nav-links">
       <a href="#artists">Current Artist</a>
-      <a href="#releases">Releases</a>
+      <a href="#bulletin">Bulletin</a>
       <a href="#about">About</a>
       <a href="#submit">Submit</a>
     </div>
@@ -904,12 +1063,28 @@
     </div>
 
 
+    <!-- BULLETIN -->
+
+    <section id="bulletin">
+
+      <h2 class="section-label">
+        01 — Bulletin
+      </h2>
+
+      <div class="bulletin-list" id="bulletin-list"></div>
+      <p class="bulletin-status" id="bulletin-status" role="status" aria-live="polite">
+        Loading bulletin…
+      </p>
+
+    </section>
+
+
     <!-- CURRENT ARTIST -->
 
     <section id="artists">
 
       <div class="section-label">
-        01 — Current Artist
+        02 — Current Artist
       </div>
 
       <div class="artists-header">
@@ -957,12 +1132,38 @@
     </section>
 
 
+    <!-- TALENT SUBMISSION -->
+
+    <section class="talent" id="submit">
+
+      <div class="section-label">
+        03 — Talent Search
+      </div>
+
+      <div class="talent-big">
+        <span class="glitch-soft" data-text="What's"><span class="glitch-core">What's</span></span><br>
+        <div class="glitch-soft" data-text="Next?"><span class="glitch-core">Next?</span></div>
+      </div>
+
+      <p class="talent-description">
+        FWNYXS is looking for artists, composers, producers and
+        songwriters with a sound of their own. We are starting small,
+        listening closely, and building possibilities together.
+      </p>
+
+      <a href="mailto:demo@fwnyxs.my" class="talent-button">
+        Submit Your Sound →
+      </a>
+
+    </section>
+
+
     <!-- ABOUT -->
 
     <section id="about">
 
       <div class="section-label">
-        02 — About FWNYXS
+        04 — About FWNYXS
       </div>
 
       <div class="about">
@@ -987,73 +1188,6 @@
 
     </section>
 
-
-    <!-- RELEASES -->
-
-    <section id="releases">
-
-      <div class="section-label">
-        03 — In Development
-      </div>
-
-      <div class="release-list">
-
-        <div class="release">
-          <div class="release-number">001</div>
-          <div class="release-title">FIRST RELEASE</div>
-          <div class="release-artist">Current Artist</div>
-          <div class="release-year">SOON</div>
-        </div>
-
-        <div class="release">
-          <div class="release-number">002</div>
-          <div class="release-title">NEW PROJECT</div>
-          <div class="release-artist">FWNYXS STUDIO</div>
-          <div class="release-year">TBA</div>
-        </div>
-
-        <div class="release">
-          <div class="release-number">003</div>
-          <div class="release-title">NEXT SOUND</div>
-          <div class="release-artist">TALENT SEARCH</div>
-          <div class="release-year">OPEN</div>
-        </div>
-
-      </div>
-
-      <p class="development-note">
-        Some stories are better heard before they are announced.
-        Releases and artist projects will appear here as they are ready.
-      </p>
-
-    </section>
-
-
-    <!-- TALENT SUBMISSION -->
-
-    <section class="talent" id="submit">
-
-      <div class="section-label">
-        04 — Talent Search
-      </div>
-
-      <div class="talent-big">
-        <span class="glitch-soft" data-text="What's"><span class="glitch-core">What's</span></span><br>
-        <div class="glitch-soft" data-text="Next?"><span class="glitch-core">Next?</span></div>
-      </div>
-
-      <p class="talent-description">
-        FWNYXS is looking for artists, composers, producers and
-        songwriters with a sound of their own. We are starting small,
-        listening closely, and building possibilities together.
-      </p>
-
-      <a href="mailto:demo@fwnyxs.my" class="talent-button">
-        Submit Your Sound →
-      </a>
-
-    </section>
-
   </main>
 
 
@@ -1070,7 +1204,7 @@
         <div class="footer-column">
           <span>Explore</span>
           <a href="#artists">Artists</a>
-          <a href="#releases">Releases</a>
+          <a href="#bulletin">Bulletin</a>
           <a href="#about">About</a>
         </div>
 
@@ -1085,6 +1219,8 @@
           <span>Contact</span>
           <a href="mailto:hello@fwnyxs.my">Email</a>
           <a href="mailto:demo@fwnyxs.my">Demos</a>
+          <a href="cookies.html">Cookie policy</a>
+          <button class="cookie-settings-button" id="cookieSettings" type="button">Cookie settings</button>
         </div>
 
       </div>
@@ -1097,6 +1233,236 @@
     </div>
 
   </footer>
+
+  <div class="cookie-consent" id="cookieConsent" role="dialog" aria-labelledby="cookieTitle" hidden>
+    <div class="cookie-kicker">Your privacy matters</div>
+    <h2 id="cookieTitle">Cookies, with care.</h2>
+    <p>
+      We store your cookie preference so we remember your choice. No analytics or advertising cookies are used
+      right now. Read our <a href="cookies.html">cookie policy</a>.
+    </p>
+
+    <div class="cookie-preferences" id="cookiePreferences" hidden>
+      <label for="analyticsPreference">
+        <input id="analyticsPreference" type="checkbox">
+        <span>Allow optional analytics if added in the future (not currently active).</span>
+      </label>
+    </div>
+
+    <p class="cookie-status" id="cookieStatus" role="status" aria-live="polite"></p>
+
+    <div class="cookie-actions" id="cookieActions">
+      <button class="cookie-button cookie-button-primary" id="acceptCookies" type="button">Accept all</button>
+      <button class="cookie-button" id="rejectCookies" type="button">Necessary only</button>
+      <button class="cookie-button" id="manageCookies" type="button">Customize</button>
+    </div>
+
+    <div class="cookie-actions" id="cookiePreferenceActions" hidden>
+      <button class="cookie-button cookie-button-primary" id="saveCookiePreferences" type="button">Save choices</button>
+      <button class="cookie-button" id="backToCookieChoices" type="button">Back</button>
+    </div>
+  </div>
+
+  <script>
+    const cookiePreferenceKey = 'fwnyxs-cookie-preference';
+    const cookieConsent = document.getElementById('cookieConsent');
+    const cookieSettings = document.getElementById('cookieSettings');
+    const cookiePreferences = document.getElementById('cookiePreferences');
+    const cookieActions = document.getElementById('cookieActions');
+    const cookiePreferenceActions = document.getElementById('cookiePreferenceActions');
+    const analyticsPreference = document.getElementById('analyticsPreference');
+    const cookieStatus = document.getElementById('cookieStatus');
+
+    function getCookiePreference() {
+      try {
+        const preference = localStorage.getItem(cookiePreferenceKey);
+        return ['all', 'necessary'].includes(preference) ? preference : null;
+      } catch (error) {
+        console.error('Unable to read cookie preference:', error);
+        return null;
+      }
+    }
+
+    function openCookieSettings(showPreferences = false) {
+      cookieConsent.hidden = false;
+      cookieStatus.textContent = '';
+      cookiePreferences.hidden = !showPreferences;
+      cookieActions.hidden = showPreferences;
+      cookiePreferenceActions.hidden = !showPreferences;
+      analyticsPreference.checked = getCookiePreference() === 'all';
+    }
+
+    function saveCookiePreference(preference) {
+      try {
+        localStorage.setItem(cookiePreferenceKey, preference);
+        cookieConsent.hidden = true;
+        cookieStatus.textContent = '';
+      } catch (error) {
+        console.error('Unable to save cookie preference:', error);
+        cookieStatus.textContent = 'Your choice could not be saved. Check your browser storage settings and try again.';
+      }
+    }
+
+    document.getElementById('acceptCookies').addEventListener('click', () => {
+      saveCookiePreference('all');
+    });
+
+    document.getElementById('rejectCookies').addEventListener('click', () => {
+      saveCookiePreference('necessary');
+    });
+
+    document.getElementById('manageCookies').addEventListener('click', () => {
+      openCookieSettings(true);
+    });
+
+    document.getElementById('saveCookiePreferences').addEventListener('click', () => {
+      saveCookiePreference(analyticsPreference.checked ? 'all' : 'necessary');
+    });
+
+    document.getElementById('backToCookieChoices').addEventListener('click', () => {
+      openCookieSettings(false);
+    });
+
+    cookieSettings.addEventListener('click', () => {
+      openCookieSettings(true);
+    });
+
+    const manageCookiesOnLoad = new URLSearchParams(window.location.search).get('cookies') === 'settings';
+    const savedCookiePreference = getCookiePreference();
+    if (!savedCookiePreference || manageCookiesOnLoad) {
+      openCookieSettings(manageCookiesOnLoad);
+    }
+
+    if (manageCookiesOnLoad) {
+      try {
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete('cookies');
+        window.history.replaceState(null, '', cleanUrl.href);
+      } catch (error) {
+        console.error('Unable to clear the cookie settings URL parameter:', error);
+      }
+    }
+
+    const bulletinList = document.getElementById('bulletin-list');
+    const bulletinStatus = document.getElementById('bulletin-status');
+
+    function createBulletinItem(item) {
+      const article = document.createElement('article');
+      article.className = 'bulletin-item';
+
+      const meta = document.createElement('div');
+      meta.className = 'bulletin-meta';
+
+      const date = document.createElement('time');
+      date.dateTime = item.date;
+      const parsedDate = new Date(`${item.date}T00:00:00`);
+      date.textContent = Number.isNaN(parsedDate.getTime())
+        ? item.date
+        : parsedDate.toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+          });
+      meta.append(date);
+
+      const tag = document.createElement('span');
+      tag.className = 'bulletin-tag';
+      tag.textContent = item.tag;
+      meta.append(tag);
+
+      if (item.pinned) {
+        const pinned = document.createElement('span');
+        pinned.className = 'bulletin-pinned';
+        pinned.textContent = 'Pinned';
+        meta.append(pinned);
+      }
+
+      const content = document.createElement('div');
+      content.className = 'bulletin-content';
+
+      const title = document.createElement('h2');
+      title.className = 'bulletin-title';
+      title.textContent = item.title;
+
+      const text = document.createElement('p');
+      text.className = 'bulletin-text';
+      text.textContent = item.text;
+      content.append(title, text);
+
+      article.append(meta, content);
+
+      const linkValue = typeof item.link === 'string' ? item.link.trim() : '';
+      if (linkValue) {
+        let linkUrl;
+        try {
+          linkUrl = new URL(linkValue, window.location.href);
+        } catch {
+          linkUrl = null;
+        }
+
+        if (linkUrl && ['http:', 'https:'].includes(linkUrl.protocol)) {
+          const link = document.createElement('a');
+          link.className = 'bulletin-link';
+          link.href = linkUrl.href;
+          link.setAttribute('aria-label', `Open: ${item.title}`);
+          link.textContent = '→';
+
+          if (linkUrl.origin !== window.location.origin) {
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+          }
+
+          article.append(link);
+        }
+      }
+
+      return article;
+    }
+
+    async function loadBulletins() {
+      try {
+        const response = await fetch('./news.json');
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        const items = await response.json();
+        if (!Array.isArray(items)) {
+          throw new Error('Expected the bulletin data to be a JSON array.');
+        }
+
+        const validItems = items.filter(item =>
+          item &&
+          typeof item.date === 'string' &&
+          typeof item.tag === 'string' &&
+          typeof item.title === 'string' &&
+          typeof item.text === 'string'
+        );
+
+        if (validItems.length !== items.length) {
+          throw new Error('One or more bulletin entries have invalid data.');
+        }
+
+        validItems.sort((a, b) => {
+          if (Boolean(a.pinned) !== Boolean(b.pinned)) {
+            return a.pinned ? -1 : 1;
+          }
+          return b.date.localeCompare(a.date);
+        });
+
+        bulletinList.replaceChildren(...validItems.map(createBulletinItem));
+        bulletinStatus.textContent = validItems.length
+          ? ''
+          : 'No bulletins yet.';
+      } catch (error) {
+        console.error('Unable to load bulletin entries:', error);
+        bulletinStatus.textContent =
+          'Bulletins could not be loaded. Please try again later.';
+      }
+    }
+
+    loadBulletins();
+  </script>
 
 </body>
 </html>
