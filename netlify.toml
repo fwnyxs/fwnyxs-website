@@ -16,3 +16,6 @@
 
 [functions]
   directory = "netlify/functions"
+
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "NEWS_EDITOR_ALLOWED_ORIGIN"
