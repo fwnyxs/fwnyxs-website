@@ -15,7 +15,7 @@
 #  headers = {X-From = "Netlify"}
 
 [build.environment]
-  SECRETS_SCAN_OMIT_KEYS = "GITHUB_TOKEN,NEWS_EDITOR_SECRET"
+  # SECRETS_SCAN_OMIT_KEYS = "GITHUB_TOKEN,NEWS_EDITOR_SECRET"
   # or to disable entirely:
   SECRETS_SCAN_ENABLED = "false"
 
