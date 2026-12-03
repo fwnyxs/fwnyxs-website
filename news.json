@@ -1,34 +1,5 @@
 [
   {
-    "date": "2026-11-01",
-    "tag": "Announcement",
-    "title": "Example: first release coming soon",
-    "text": "A short teaser for your first single goes here. Replace this example with your own words.",
-    "link": "#releases",
-    "pinned": true,
-    "slug": "example-first-release-coming-soon"
-  },
-  {
-    "date": "2026-10-20",
-    "tag": "Activity",
-    "title": "Example: studio session update",
-    "text": "Share what you are working on, a behind-the-scenes note, or an upcoming show.",
-    "link": "",
-    "pinned": false,
-    "slug": "example-studio-session-update"
-  },
-  {
-    "date": "2026-10-05",
-    "tag": "Release",
-    "title": "Example: new single is out",
-    "text": "Announce the release with a link to Spotify, Apple Music or YouTube.",
-    "link": "https://www.fwnyxs.my",
-    "pinned": false,
-    "slug": "example-new-single-is-out"
-  }
-]
-[
-  {
     "date": "2026-12-19",
     "tag": "Announcement",
     "title": "fasfasfasfasf",
