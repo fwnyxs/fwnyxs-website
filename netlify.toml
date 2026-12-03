@@ -1,20 +1,15 @@
-# [[redirects]]
-# from = "/laiya/*"
-# to = "https://laiya.fwnyxs.my/1/hate"
-# status = 301
-# force = true
-# conditions = {Host = ["laiya.fwnyxs.my"]}
+[[redirects]]
+  from = "/laiya/*"
+  to = "https://laiya.fwnyxs.my/1/hate"
+  status = 301
+  force = true
+  conditions = {Host = ["laiya.fwnyxs.my"]}
 
-# [[redirects]]
-# from = "/laiya/*"
-# to = "https://laiya.example.com/:splat"
-# status = 200
-# force = true
-# headers = {X-From = "Netlify"}
 
-[functions]
-  directory = "netlify/functions"
 
-[build.environment]
-  # SECRETS_SCAN_OMIT_KEYS = "NEWS_EDITOR_ALLOWED_ORIGIN"
-  SECRETS_SCAN_OMIT_PATHS = "1/HATED/index.html"
+[[redirects]]
+  from = "/laiya/*"
+  to = "https://laiya.example.com/:splat"
+  status = 200
+  force = true
+  headers = {X-From = "Netlify"}
