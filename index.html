@@ -203,42 +203,6 @@
     }
 
     /* =========================
-       MARQUEE
-    ========================= */
-
-    .marquee {
-      overflow: hidden;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 17px 0;
-      white-space: nowrap;
-    }
-
-    .marquee-inner {
-      display: inline-block;
-      animation: marquee 22s linear infinite;
-      font-size: 11px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .marquee strong {
-      color: var(--accent);
-      margin: 0 40px;
-    }
-
-    @keyframes marquee {
-      from {
-        transform: translateX(0);
-      }
-
-      to {
-        transform: translateX(-50%);
-      }
-    }
-
-    /* =========================
        GENERAL
     ========================= */
 
@@ -362,42 +326,91 @@
        BULLETIN
     ========================= */
 
-    .bulletin-list {
-      max-height: 900px;
-      overflow-y: auto;
-      overscroll-behavior-y: contain;
-      scrollbar-color: var(--accent) var(--line);
-      scrollbar-gutter: stable;
-      scrollbar-width: thin;
+    .bulletin-carousel {
+      overflow: hidden;
+      padding: 20px 0 32px;
       border-top: 1px solid var(--line);
     }
 
-    .bulletin-list::-webkit-scrollbar {
-      width: 8px;
+    .bulletin-list {
+      display: flex;
+      width: max-content;
+      will-change: transform;
     }
 
-    .bulletin-list::-webkit-scrollbar-track {
-      background: var(--line);
+    .bulletin-list.is-moving {
+      animation: bulletin-marquee var(--bulletin-duration, 30s) linear infinite;
     }
 
-    .bulletin-list::-webkit-scrollbar-thumb {
-      background: var(--accent);
+    .bulletin-carousel:hover .bulletin-list,
+    .bulletin-carousel:focus-within .bulletin-list,
+    .bulletin-carousel.is-paused .bulletin-list {
+      animation-play-state: paused;
+    }
+
+    .bulletin-track-group {
+      display: flex;
+      align-items: stretch;
+      gap: 20px;
+      padding-right: 20px;
     }
 
     .bulletin-item {
-      display: grid;
-      grid-template-columns: 150px minmax(0, 1fr) 24px;
-      align-items: start;
-      gap: 28px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--line);
+      --bulletin-paper-light: #f8f2e3;
+      --bulletin-ink: #171410;
+      --bulletin-red: #b51f2b;
+      box-sizing: border-box;
+      display: flex;
+      flex: 0 0 clamp(230px, 23vw, 320px);
+      flex-direction: column;
+      min-height: 440px;
+      padding: 24px;
+      color: var(--bulletin-ink);
+      border: 1px solid var(--bulletin-ink);
+      border-top: 6px solid var(--bulletin-red);
+      background: var(--bulletin-paper-light);
+      box-shadow: 5px 5px 0 rgb(23 20 16 / 18%);
+    }
+
+    @keyframes bulletin-marquee {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .bulletin-carousel-controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .bulletin-toggle {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .bulletin-toggle[hidden] {
+      display: none;
+    }
+
+    .bulletin-toggle:hover,
+    .bulletin-toggle:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .bulletin-meta {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      color: var(--muted);
+      color: #625c50;
       font-size: 10px;
       letter-spacing: .12em;
       text-transform: uppercase;
@@ -407,7 +420,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--accent);
+      color: var(--bulletin-red);
     }
 
     .bulletin-tag-icon {
@@ -419,37 +432,79 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #e53935;
+      background: var(--bulletin-red);
     }
 
     .bulletin-pinned {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--text);
+      color: var(--bulletin-ink);
     }
 
     .bulletin-title {
+      margin-top: 36px;
       margin-bottom: 10px;
-      font-size: clamp(20px, 2.5vw, 30px);
-      letter-spacing: -.04em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(27px, 3vw, 38px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -.055em;
     }
 
     .bulletin-text {
-      max-width: 680px;
-      color: var(--muted);
+      color: #49443a;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 13px;
       line-height: 1.7;
     }
 
     .bulletin-link {
-      color: var(--accent);
+      align-self: flex-end;
+      margin-top: auto;
+      padding-top: 20px;
+      color: var(--bulletin-red);
       font-size: 20px;
       transition: transform .2s;
     }
 
     .bulletin-link:hover {
       transform: translateX(4px);
+    }
+
+    @media (max-width: 700px) {
+      .bulletin-item {
+        flex-basis: min(78vw, 320px);
+        min-height: 410px;
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bulletin-carousel {
+        overflow: visible;
+      }
+
+      .bulletin-list {
+        width: 100%;
+        animation: none;
+        will-change: auto;
+      }
+
+      .bulletin-track-group[aria-hidden="true"] {
+        display: none;
+      }
+
+      .bulletin-track-group:not([aria-hidden="true"]) {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        padding-right: 0;
+      }
+
+      .bulletin-toggle {
+        display: none;
+      }
     }
 
     .bulletin-status {
@@ -976,27 +1031,6 @@
         grid-template-columns: 1fr;
       }
 
-      .bulletin-item {
-        grid-template-columns: 1fr 24px;
-        gap: 18px;
-      }
-
-      .bulletin-meta {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      .bulletin-content {
-        grid-column: 1;
-      }
-
-      .bulletin-link {
-        grid-column: 2;
-        grid-row: 2;
-      }
-
       .about {
         grid-template-columns: 1fr;
         gap: 40px;
@@ -1085,20 +1119,6 @@
     </section>
 
 
-    <!-- MARQUEE -->
-
-    <div class="marquee">
-      <div class="marquee-inner">
-        FWNYXS <strong>✦</strong>
-        COMPOSE / CREATE / DISCOVER <strong>✦</strong>
-        NEW SOUND / NEW TALENT <strong>✦</strong>
-        FWNYXS <strong>✦</strong>
-        COMPOSE / CREATE / DISCOVER <strong>✦</strong>
-        NEW SOUND / NEW TALENT <strong>✦</strong>
-      </div>
-    </div>
-
-
     <!-- BULLETIN -->
 
     <section id="bulletin">
@@ -1107,7 +1127,14 @@
         01 — Bulletin
       </h2>
 
-      <div class="bulletin-list" id="bulletin-list"></div>
+      <div class="bulletin-carousel" id="bulletin-carousel" role="region" aria-roledescription="carousel" aria-label="Bulletin news">
+        <div class="bulletin-list" id="bulletin-list" aria-live="off"></div>
+      </div>
+      <div class="bulletin-carousel-controls">
+        <button class="bulletin-toggle" id="bulletin-toggle" type="button" aria-pressed="false" hidden>
+          Pause animation
+        </button>
+      </div>
       <p class="bulletin-status" id="bulletin-status" role="status" aria-live="polite">
         Loading bulletin…
       </p>
@@ -1379,12 +1406,21 @@
       }
     }
 
+    const bulletinCarousel = document.getElementById('bulletin-carousel');
     const bulletinList = document.getElementById('bulletin-list');
+    const bulletinToggle = document.getElementById('bulletin-toggle');
     const bulletinStatus = document.getElementById('bulletin-status');
+
+    bulletinToggle.addEventListener('click', () => {
+      const isPaused = bulletinCarousel.classList.toggle('is-paused');
+      bulletinToggle.setAttribute('aria-pressed', String(isPaused));
+      bulletinToggle.textContent = isPaused ? 'Resume animation' : 'Pause animation';
+    });
 
     function createBulletinItem(item) {
       const article = document.createElement('article');
       article.className = 'bulletin-item';
+      article.setAttribute('role', 'listitem');
 
       const meta = document.createElement('div');
       meta.className = 'bulletin-meta';
@@ -1464,6 +1500,20 @@
       return article;
     }
 
+    function createBulletinGroup(items, isDuplicate = false) {
+      const group = document.createElement('div');
+      group.className = 'bulletin-track-group';
+      group.setAttribute('role', 'list');
+
+      if (isDuplicate) {
+        group.setAttribute('aria-hidden', 'true');
+        group.inert = true;
+      }
+
+      items.forEach(item => group.append(createBulletinItem(item)));
+      return group;
+    }
+
     async function loadBulletins() {
       try {
         const response = await fetch('./news.json');
@@ -1495,7 +1545,17 @@
           return b.date.localeCompare(a.date);
         });
 
-        bulletinList.replaceChildren(...validItems.map(createBulletinItem));
+        const groups = [createBulletinGroup(validItems)];
+        if (validItems.length > 1) {
+          groups.push(createBulletinGroup(validItems, true));
+          bulletinList.classList.add('is-moving');
+          bulletinList.style.setProperty(
+            '--bulletin-duration',
+            `${Math.max(18, validItems.length * 5)}s`
+          );
+        }
+        bulletinList.replaceChildren(...groups);
+        bulletinToggle.hidden = validItems.length < 2;
         bulletinStatus.textContent = validItems.length
           ? ''
           : 'No bulletins yet.';
