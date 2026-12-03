@@ -363,7 +363,25 @@
     ========================= */
 
     .bulletin-list {
+      max-height: 900px;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scrollbar-color: var(--accent) var(--line);
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
       border-top: 1px solid var(--line);
+    }
+
+    .bulletin-list::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .bulletin-list::-webkit-scrollbar-track {
+      background: var(--line);
+    }
+
+    .bulletin-list::-webkit-scrollbar-thumb {
+      background: var(--accent);
     }
 
     .bulletin-item {
@@ -386,10 +404,28 @@
     }
 
     .bulletin-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       color: var(--accent);
     }
 
+    .bulletin-tag-icon {
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .bulletin-tag--activity .bulletin-tag-icon {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e53935;
+    }
+
     .bulletin-pinned {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       color: var(--text);
     }
 
@@ -1368,12 +1404,21 @@
       const tag = document.createElement('span');
       tag.className = 'bulletin-tag';
       tag.textContent = item.tag;
+      const category = item.tag.trim().toLowerCase();
+      if (category === 'announcement' || category === 'activity') {
+        tag.classList.add(`bulletin-tag--${category}`);
+        const icon = document.createElement('span');
+        icon.className = 'bulletin-tag-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = category === 'announcement' ? '⚠' : '';
+        tag.prepend(icon);
+      }
       meta.append(tag);
 
       if (item.pinned) {
         const pinned = document.createElement('span');
         pinned.className = 'bulletin-pinned';
-        pinned.textContent = 'Pinned';
+        pinned.textContent = '📌 Pinned';
         meta.append(pinned);
       }
 

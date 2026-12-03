@@ -27,3 +27,68 @@
     "slug": "example-new-single-is-out"
   }
 ]
+[
+  {
+    "date": "2026-12-19",
+    "tag": "Announcement",
+    "title": "fasfasfasfasf",
+    "text": "fsasfasfasfasfasf",
+    "link": "",
+    "pinned": true,
+    "slug": "fasfasfasfasf"
+  },
+  {
+    "date": "2026-11-01",
+    "tag": "Announcement",
+    "title": "Example: first release coming soon",
+    "text": "A short teaser for your first single goes here. Replace this example with your own words.",
+    "link": "#releases",
+    "pinned": true,
+    "slug": "example-first-release-coming-soon"
+  },
+  {
+    "date": "2026-12-03",
+    "tag": "Announcement",
+    "title": "New Realased: SOON!",
+    "text": "We still yet don't have a date but, it is coming. This will be in Single from group talent.  We will see, knock on wood!",
+    "link": "",
+    "pinned": false,
+    "slug": "new-realased-soon"
+  },
+  {
+    "date": "2026-12-01",
+    "tag": "Activity",
+    "title": "adAdAD",
+    "text": "dADadADd",
+    "link": "",
+    "pinned": false,
+    "slug": "adadad"
+  },
+  {
+    "date": "2026-12-01",
+    "tag": "Announcement",
+    "title": "sdasdasdas",
+    "text": "afsafasfasfsafafasfafasfafsfsafasfasf",
+    "link": "",
+    "pinned": false,
+    "slug": "sdasdasdas"
+  },
+  {
+    "date": "2026-10-20",
+    "tag": "Activity",
+    "title": "Example: studio session update",
+    "text": "Share what you are working on, a behind-the-scenes note, or an upcoming show.",
+    "link": "",
+    "pinned": false,
+    "slug": "example-studio-session-update"
+  },
+  {
+    "date": "2026-10-05",
+    "tag": "Release",
+    "title": "Example: new single is out",
+    "text": "Announce the release with a link to Spotify, Apple Music or YouTube.",
+    "link": "https://www.fwnyxs.my",
+    "pinned": false,
+    "slug": "example-new-single-is-out"
+  }
+]
