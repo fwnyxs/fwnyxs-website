@@ -366,10 +366,22 @@
       min-height: 440px;
       padding: 24px;
       color: var(--bulletin-ink);
-      border: 1px solid var(--bulletin-ink);
-      border-top: 6px solid var(--bulletin-red);
+      border: 2px solid var(--bulletin-ink);
+      border-top: 8px solid var(--bulletin-red);
       background: var(--bulletin-paper-light);
       box-shadow: 5px 5px 0 rgb(23 20 16 / 18%);
+    }
+
+    .bulletin-item--announcement {
+      --bulletin-red: #b51f2b;
+    }
+
+    .bulletin-item--activity {
+      --bulletin-red: #276749;
+    }
+
+    .bulletin-item--release {
+      --bulletin-red: #245a8a;
     }
 
     @keyframes bulletin-marquee {
@@ -432,7 +444,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--bulletin-red);
+      background: #e53935;
     }
 
     .bulletin-pinned {
@@ -444,17 +456,29 @@
 
     .bulletin-title {
       margin-top: 36px;
-      margin-bottom: 10px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(27px, 3vw, 38px);
+      margin-bottom: 0;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: clamp(25px, 2.8vw, 36px);
       font-weight: 900;
+      font-style: italic;
       line-height: 1.1;
-      letter-spacing: -.055em;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+
+    .bulletin-title::after {
+      display: block;
+      width: 44px;
+      height: 4px;
+      margin: 12px 0 14px;
+      border-radius: 2px;
+      background: var(--bulletin-red);
+      content: "";
     }
 
     .bulletin-text {
       color: #49443a;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive;
       font-size: 13px;
       line-height: 1.7;
     }
@@ -1421,6 +1445,10 @@
       const article = document.createElement('article');
       article.className = 'bulletin-item';
       article.setAttribute('role', 'listitem');
+      const category = item.tag.trim().toLowerCase();
+      if (['announcement', 'activity', 'release'].includes(category)) {
+        article.classList.add(`bulletin-item--${category}`);
+      }
 
       const meta = document.createElement('div');
       meta.className = 'bulletin-meta';
@@ -1440,7 +1468,6 @@
       const tag = document.createElement('span');
       tag.className = 'bulletin-tag';
       tag.textContent = item.tag;
-      const category = item.tag.trim().toLowerCase();
       if (category === 'announcement' || category === 'activity') {
         tag.classList.add(`bulletin-tag--${category}`);
         const icon = document.createElement('span');
