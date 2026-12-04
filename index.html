@@ -802,114 +802,176 @@
 
 
     /* =========================
-       CURRENT ARTIST / PLACEHOLDERS
+       ARTIST TABS
     ========================= */
 
-    .artist-feature {
+    .artist-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .artist-tab {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 110px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      background: #0d0d0d;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .artist-tab[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #080808;
+    }
+
+    .artist-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .artist-tab-status {
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: .1em;
+    }
+
+    .artist-panel[hidden] {
+      display: none;
+    }
+
+    .artist-panel {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+      grid-template-columns: minmax(220px, .75fr) minmax(0, 1.25fr);
       gap: 12px;
       align-items: stretch;
     }
 
-    .artist-mockup {
-      min-height: min(68vw, 760px);
+    .artist-cover-art {
       position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 72% 26%, rgba(223,255,0,.24), transparent 20%),
-        radial-gradient(circle at 28% 72%, rgba(255,255,255,.08), transparent 24%),
-        linear-gradient(135deg, #151515 0%, #050505 48%, #1d1d1d 100%);
       display: flex;
+      min-height: 400px;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      border: 1px solid #252525;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 70% 25%, rgba(223,255,0,.18), transparent 28%),
+        linear-gradient(145deg, #1d1d1d, #070707 65%, #242424);
     }
 
-    .artist-mockup::before {
-      content: "";
+    .artist-cover-art::before,
+    .artist-cover-art::after {
       position: absolute;
-      width: 55%;
+      width: 58%;
       aspect-ratio: 1;
-      border: 1px solid rgba(255,255,255,.14);
-      transform: rotate(23deg);
-      box-shadow: 0 0 80px rgba(223,255,0,.07);
+      border: 1px solid rgba(255,255,255,.18);
+      content: "";
+      transform: rotate(25deg);
     }
 
-    .artist-mockup::after {
-      content: "";
-      position: absolute;
-      width: 32%;
-      aspect-ratio: 1;
+    .artist-cover-art::after {
+      width: 38%;
+      border-color: rgba(223,255,0,.45);
       border-radius: 50%;
-      border: 1px solid rgba(223,255,0,.42);
-      transform: translate(14%, -8%);
+      transform: translate(18%, -8%);
     }
 
-    .mockup-grain {
-      position: absolute;
-      inset: 0;
-      opacity: .18;
-      background-image:
-        repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.08) 4px),
-        repeating-linear-gradient(90deg, transparent 0 5px, rgba(255,255,255,.04) 6px);
-      mix-blend-mode: overlay;
-    }
-
-    .mockup-top,
-    .mockup-bottom {
-      position: absolute;
-      left: 24px;
-      right: 24px;
-      display: flex;
-      justify-content: space-between;
-      z-index: 2;
-      font-size: 9px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: #777;
-    }
-
-    .mockup-top { top: 22px; }
-    .mockup-bottom { bottom: 22px; }
-
-    .mockup-mark {
-      position: relative;
-      z-index: 2;
-      font-size: clamp(90px, 16vw, 220px);
+    .artist-cover-mark {
+      z-index: 1;
+      font-size: clamp(64px, 11vw, 150px);
       font-weight: 900;
-      letter-spacing: -.12em;
-      line-height: .7;
-      color: rgba(242,242,242,.9);
-      text-shadow: 0 0 60px rgba(223,255,0,.08);
+      letter-spacing: -.1em;
+      line-height: 1;
     }
 
-    .artist-feature-copy {
-      position: relative;
-      min-height: 100%;
-      padding: 32px;
+    .artist-cover-label,
+    .artist-cover-code {
+      position: absolute;
+      z-index: 1;
+      left: 18px;
+      right: 18px;
+      color: #aaa;
+      font-size: 9px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .artist-cover-label {
+      top: 18px;
+    }
+
+    .artist-cover-code {
+      bottom: 18px;
+      color: var(--accent);
+    }
+
+    .artist-panel-details {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding: 28px;
       border: 1px solid var(--line);
       background: #0d0d0d;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
     }
 
-    .artist-feature-copy .artist-number {
-      top: 26px;
-      left: 26px;
+    .artist-panel-details .artist-type {
+      margin: 0 0 10px;
     }
 
-    .artist-feature-copy .artist-name {
-      font-size: clamp(38px, 5vw, 70px);
+    .artist-panel-details .artist-name {
+      font-size: clamp(38px, 5vw, 68px);
     }
 
-    .artist-feature-copy p {
-      margin-top: 32px;
-      max-width: 360px;
-      color: #777;
+    .artist-panel-description {
+      max-width: 520px;
+      margin: 18px 0 24px;
+      color: var(--muted);
       font-size: 12px;
       line-height: 1.7;
+    }
+
+    .artist-video-placeholder {
+      display: flex;
+      min-height: 220px;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid var(--line);
+      background: #080808;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .artist-video-play {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 14px;
     }
 
     /* =========================
@@ -1031,16 +1093,17 @@
         padding: 90px 20px;
       }
 
-      .artist-feature {
+      .artist-panel {
         grid-template-columns: 1fr;
       }
 
-      .artist-mockup {
-        min-height: 110vw;
+      .artist-cover-art {
+        min-height: 78vw;
       }
 
-      .artist-feature-copy {
-        min-height: 420px;
+      .artist-panel-details {
+        min-height: 360px;
+        padding: 22px;
       }
 
       .artists-header {
@@ -1188,33 +1251,108 @@
 
       </div>
 
-      <div class="artist-feature">
-
-        <div class="artist-mockup" aria-label="Placeholder artist artwork">
-          <div class="mockup-grain"></div>
-          <div class="mockup-top">
-            <span>FWNYXS / 001</span>
-            <span>WORK IN PROGRESS</span>
-          </div>
-          <div class="mockup-mark">FW</div>
-          <div class="mockup-bottom">
-            <span>ARTIST MATERIAL</span>
-            <span>COMING SOON</span>
-          </div>
-        </div>
-
-        <div class="artist-feature-copy">
-          <div class="artist-number">001</div>
-          <div class="artist-name">Current Artist</div>
-          <div class="artist-type">Artist / Composer — Developing</div>
-          <p>
-            Promotional visuals are currently in development.
-            This space will become the home for the artist,
-            releases and projects as they take shape.
-          </p>
-        </div>
-
+      <div class="artist-tabs" role="tablist" aria-label="Artist profiles">
+        <button class="artist-tab" id="artist-tab-lwya" type="button" role="tab"
+          aria-selected="true" aria-controls="artist-panel-lwya" tabindex="0">
+          LWYA
+          <span class="artist-tab-status">Featured artist</span>
+        </button>
+        <button class="artist-tab" id="artist-tab-ad" type="button" role="tab"
+          aria-selected="false" aria-controls="artist-panel-ad" tabindex="-1">
+          AD
+          <span class="artist-tab-status">Coming soon</span>
+        </button>
+        <button class="artist-tab" id="artist-tab-dyzu" type="button" role="tab"
+          aria-selected="false" aria-controls="artist-panel-dyzu" tabindex="-1">
+          DYZU
+          <span class="artist-tab-status">Coming soon</span>
+        </button>
+        <button class="artist-tab" id="artist-tab-aiwn" type="button" role="tab"
+          aria-selected="false" aria-controls="artist-panel-aiwn" tabindex="-1">
+          AIWN
+          <span class="artist-tab-status">Coming soon</span>
+        </button>
       </div>
+
+      <article class="artist-panel" id="artist-panel-lwya" role="tabpanel"
+        aria-labelledby="artist-tab-lwya" tabindex="0">
+        <div class="artist-cover-art" role="img" aria-label="LWYA cover art placeholder">
+          <span class="artist-cover-label">Cover art coming soon</span>
+          <strong class="artist-cover-mark">LWYA</strong>
+          <span class="artist-cover-code">FWNYXS / FEATURED ARTIST</span>
+        </div>
+        <div class="artist-panel-details">
+          <div class="artist-type">Artist / Composer — Developing</div>
+          <h3 class="artist-name">LWYA</h3>
+          <p class="artist-panel-description">
+            LWYA’s artist profile, releases and project details will appear here.
+          </p>
+          <div class="artist-video-placeholder" aria-label="YouTube video coming soon">
+            <span class="artist-video-play" aria-hidden="true">▶</span>
+            <span>YouTube video coming soon</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="artist-panel" id="artist-panel-ad" role="tabpanel"
+        aria-labelledby="artist-tab-ad" tabindex="0" hidden>
+        <div class="artist-cover-art" role="img" aria-label="AD cover art coming soon">
+          <span class="artist-cover-label">Artist material coming soon</span>
+          <strong class="artist-cover-mark">AD</strong>
+          <span class="artist-cover-code">FWNYXS / IN DEVELOPMENT</span>
+        </div>
+        <div class="artist-panel-details">
+          <div class="artist-type">Artist profile — Coming soon</div>
+          <h3 class="artist-name">AD</h3>
+          <p class="artist-panel-description">
+            This artist is not confirmed yet. Profile details and media will be added when available.
+          </p>
+          <div class="artist-video-placeholder" aria-label="AD video coming soon">
+            <span class="artist-video-play" aria-hidden="true">▶</span>
+            <span>Video coming soon</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="artist-panel" id="artist-panel-dyzu" role="tabpanel"
+        aria-labelledby="artist-tab-dyzu" tabindex="0" hidden>
+        <div class="artist-cover-art" role="img" aria-label="DYZU cover art coming soon">
+          <span class="artist-cover-label">Artist material coming soon</span>
+          <strong class="artist-cover-mark">DYZU</strong>
+          <span class="artist-cover-code">FWNYXS / IN DEVELOPMENT</span>
+        </div>
+        <div class="artist-panel-details">
+          <div class="artist-type">Artist profile — Coming soon</div>
+          <h3 class="artist-name">DYZU</h3>
+          <p class="artist-panel-description">
+            This artist is not confirmed yet. Profile details and media will be added when available.
+          </p>
+          <div class="artist-video-placeholder" aria-label="DYZU video coming soon">
+            <span class="artist-video-play" aria-hidden="true">▶</span>
+            <span>Video coming soon</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="artist-panel" id="artist-panel-aiwn" role="tabpanel"
+        aria-labelledby="artist-tab-aiwn" tabindex="0" hidden>
+        <div class="artist-cover-art" role="img" aria-label="AIWN cover art coming soon">
+          <span class="artist-cover-label">Artist material coming soon</span>
+          <strong class="artist-cover-mark">AIWN</strong>
+          <span class="artist-cover-code">FWNYXS / IN DEVELOPMENT</span>
+        </div>
+        <div class="artist-panel-details">
+          <div class="artist-type">Artist profile — Coming soon</div>
+          <h3 class="artist-name">AIWN</h3>
+          <p class="artist-panel-description">
+            This artist is not confirmed yet. Profile details and media will be added when available.
+          </p>
+          <div class="artist-video-placeholder" aria-label="AIWN video coming soon">
+            <span class="artist-video-play" aria-hidden="true">▶</span>
+            <span>Video coming soon</span>
+          </div>
+        </div>
+      </article>
 
     </section>
 
@@ -1434,6 +1572,42 @@
     const bulletinList = document.getElementById('bulletin-list');
     const bulletinToggle = document.getElementById('bulletin-toggle');
     const bulletinStatus = document.getElementById('bulletin-status');
+
+    const artistTabs = Array.from(document.querySelectorAll('.artist-tab'));
+
+    function activateArtistTab(tab, moveFocus = false) {
+      artistTabs.forEach(artistTab => {
+        const isSelected = artistTab === tab;
+        artistTab.setAttribute('aria-selected', String(isSelected));
+        artistTab.tabIndex = isSelected ? 0 : -1;
+        document.getElementById(artistTab.getAttribute('aria-controls')).hidden = !isSelected;
+      });
+
+      if (moveFocus) {
+        tab.focus();
+      }
+    }
+
+    artistTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateArtistTab(tab));
+      tab.addEventListener('keydown', event => {
+        let nextIndex;
+        if (event.key === 'ArrowRight') {
+          nextIndex = (index + 1) % artistTabs.length;
+        } else if (event.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + artistTabs.length) % artistTabs.length;
+        } else if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = artistTabs.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+        activateArtistTab(artistTabs[nextIndex], true);
+      });
+    });
 
     bulletinToggle.addEventListener('click', () => {
       const isPaused = bulletinCarousel.classList.toggle('is-paused');
